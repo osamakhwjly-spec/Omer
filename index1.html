@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز تذاكر السفر</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>حجز تذاكر السفر</h1>
+
+    <form id="ticketForm">
+        <label>الاسم</label>
+        <input type="text" id="name" placeholder="أدخل اسمك">
+
+        <label>من</label>
+        <input type="text" id="from" placeholder="مدينة المغادرة">
+
+        <label>إلى</label>
+        <input type="text" id="to" placeholder="مدينة الوصول">
+
+        <label>تاريخ السفر</label>
+        <input type="date" id="date">
+
+        <button type="button" onclick="bookTicket()">حجز التذكرة</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
