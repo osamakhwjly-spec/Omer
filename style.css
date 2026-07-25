@@ -1,52 +1,144 @@
+:root{
+    --main: #0066cc;
+    --main-dark: #004d99;
+    --success: #28a745;
+    --bg: #eaf4ff;
+    --card: #ffffff;
+    --text: #333;
+}
+
+body.dark{
+    --bg: #1a1a2e;
+    --card: #2a2a40;
+    --text: #eee;
+}
+
+*{
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
 body{
-    font-family: Arial, sans-serif;
-    background:#eaf4ff;
-    direction: rtl;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    transition: 0.3s;
+}
+
+header{
+    background: linear-gradient(90deg, var(--main), #00aaff);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+header h1{ margin: 0; font-size: 22px; }
+#darkModeBtn{
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
 }
 
 .container{
-    width:400px;
-    margin:50px auto;
-    background:white;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,.2);
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 20px;
 }
 
-h1{
-    text-align:center;
-    color:#0066cc;
+form{
+    background: var(--card);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    animation: fadeIn 0.5s;
+}
+
+.row{
+    display: flex;
+    gap: 15px;
+}
+
+.input-group{
+    flex: 1;
+    margin-top: 15px;
 }
 
 label{
-    display:block;
-    margin-top:10px;
+    display: block;
+    font-weight: 700;
+    margin-bottom: 5px;
 }
 
-input{
-    width:100%;
-    padding:10px;
-    margin-top:5px;
+input, select{
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    background: var(--card);
+    color: var(--text);
 }
 
-button{
-    width:100%;
-    margin-top:20px;
-    padding:10px;
-    background:#0066cc;
-    color:white;
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
+input:focus, select:focus{
+    border-color: var(--main);
+    outline: none;
 }
 
-button:hover{
-    background:#004d99;
+.btn-primary{
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: var(--main);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-primary:hover{ background: var(--main-dark); transform: translateY(-2px); }
+
+.ticket{
+    background: var(--card);
+    border-right: 5px solid var(--success);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    animation: slideUp 0.5s;
+}
+.ticket h3{ color: var(--success); margin-top: 0; }
+
+.btn-print, .btn-delete{
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+.btn-print{ background: #17a2b8; color: white; }
+.btn-delete{ background: #dc3545; color: white; }
+
+#allTickets .ticket-card{
+    background: var(--card);
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
 }
 
-#result{
-    margin-top:20px;
-    padding:10px;
-    background:#dff0d8;
-    border-radius:5px;
+@keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+@keyframes slideUp{ from{transform:translateY(20px); opacity:0} to{transform:translateY(0); opacity:1} }
+
+@media(max-width:600px){
+    .row{ flex-direction: column; gap: 0; }
 }
